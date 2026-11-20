@@ -10,7 +10,7 @@ import {
   Title,
   Tooltip,
 } from '@patternfly/react-core';
-import { CaretDownIcon, CaretUpIcon } from '@patternfly/react-icons';
+import { RhMicronsCaretDownIcon, RhMicronsCaretUpIcon } from '@patternfly/react-icons';
 import { ExpandableRowContent, Table, Tbody, Tr, Td } from '@patternfly/react-table';
 import { Link } from 'react-router-dom';
 import { useTrackEvent } from '@odh-dashboard/analytics/react';
@@ -209,7 +209,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
             className="pf-v6-u-ml-md"
             icon={
               <div className="pf-v6-c-table__toggle-icon">
-                {allExpanded ? <CaretUpIcon /> : <CaretDownIcon />}
+                {allExpanded ? <RhMicronsCaretUpIcon /> : <RhMicronsCaretDownIcon />}
               </div>
             }
           />
