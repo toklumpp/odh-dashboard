@@ -1,5 +1,14 @@
 import * as React from 'react';
-import { Button, Content, Flex, FlexItem, Grid, GridItem } from '@patternfly/react-core';
+import {
+  Button,
+  Content,
+  Divider,
+  Flex,
+  FlexItem,
+  Grid,
+  GridItem,
+  Title,
+} from '@patternfly/react-core';
 import { ExpandableRowContent, Table, Tbody, Tr, Td } from '@patternfly/react-table';
 import { Link } from 'react-router-dom';
 import { useTrackEvent } from '@odh-dashboard/analytics/react';
@@ -186,7 +195,9 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
     className="pf-v6-u-mb-sm"
   >
     <FlexItem>
-      <Content>{title}</Content>
+      <Title headingLevel="h4" size="md">
+        {title}
+      </Title>
     </FlexItem>
     {showToggle && (
       <FlexItem>
@@ -264,52 +275,55 @@ const SubscriptionsSection: React.FC<SubscriptionsSectionProps> = ({
         subscriptions.map((sub, index) => {
           const isHighlighted = hasHighlightedGroup(sub.groups ?? [], highlightedGroup);
           return (
-            <ExpandableItem
-              key={sub.name}
-              ariaLabel={`Subscription ${sub.displayName ?? sub.name}`}
-              name={sub.name}
-              displayName={sub.displayName}
-              linkTo={`${URL_PREFIX}/maas-governance/subscriptions/view/${sub.name}`}
-              onLinkClick={() =>
-                trackEvent(MaaSEvents.MAAS_RESOURCE_DETAILS_VIEWED, {
-                  resourceType: EventTrackingResourceType.SUBSCRIPTION,
-                  source: EventTrackingSource.OVERVIEW_MODEL,
-                  resourceStatus: sub.phase ?? '',
-                } satisfies MaaSSettingsDetailsViewedProperties)
-              }
-              linkState={OVERVIEW_LINK_STATE}
-              returnTo={returnTo}
-              phase={sub.phase}
-              resourceType={PhaseResourceType.SUBSCRIPTION}
-              rowIndex={index}
-              isExpanded={isEffectivelyExpanded(
-                sub.name,
-                sub.groups,
-                expandedSubs,
-                highlightedGroup,
-              )}
-              isHighlighted={isHighlighted}
-              onToggle={() => onToggleSub(sub.name)}
-              statusMessage={sub.statusMessage}
-              reason={sub.reason}
-              status={sub.status}
-              conditionType={sub.conditionType}
-              lastTransitionTime={sub.lastTransitionTime}
-              resourceUrl={getSubscriptionViewUrl(sub.name)}
-            >
-              <Content className="pf-v6-u-mb-sm" data-testid="expandable-item-token-limits">
-                <strong className="pf-v6-u-mr-md">Token limits</strong>
-                {sub.unlimited === true
-                  ? 'Unlimited'
-                  : formatTokenLimits(sub.tokenRateLimits ?? [])}
-              </Content>
-              <GroupChips
-                groups={sub.groups ?? []}
-                highlightedGroup={highlightedGroup}
-                setHighlightedGroup={setHighlightedGroup}
-                onGroupSelect={onGroupSelect}
-              />
-            </ExpandableItem>
+            <React.Fragment key={sub.name}>
+              {index > 0 && <Divider />}
+              <ExpandableItem
+                key={sub.name}
+                ariaLabel={`Subscription ${sub.displayName ?? sub.name}`}
+                name={sub.name}
+                displayName={sub.displayName}
+                linkTo={`${URL_PREFIX}/maas-governance/subscriptions/view/${sub.name}`}
+                onLinkClick={() =>
+                  trackEvent(MaaSEvents.MAAS_RESOURCE_DETAILS_VIEWED, {
+                    resourceType: EventTrackingResourceType.SUBSCRIPTION,
+                    source: EventTrackingSource.OVERVIEW_MODEL,
+                    resourceStatus: sub.phase ?? '',
+                  } satisfies MaaSSettingsDetailsViewedProperties)
+                }
+                linkState={OVERVIEW_LINK_STATE}
+                returnTo={returnTo}
+                phase={sub.phase}
+                resourceType={PhaseResourceType.SUBSCRIPTION}
+                rowIndex={index}
+                isExpanded={isEffectivelyExpanded(
+                  sub.name,
+                  sub.groups,
+                  expandedSubs,
+                  highlightedGroup,
+                )}
+                isHighlighted={isHighlighted}
+                onToggle={() => onToggleSub(sub.name)}
+                statusMessage={sub.statusMessage}
+                reason={sub.reason}
+                status={sub.status}
+                conditionType={sub.conditionType}
+                lastTransitionTime={sub.lastTransitionTime}
+                resourceUrl={getSubscriptionViewUrl(sub.name)}
+              >
+                <Content className="pf-v6-u-mb-sm" data-testid="expandable-item-token-limits">
+                  <strong className="pf-v6-u-mr-md">Token limits</strong>
+                  {sub.unlimited === true
+                    ? 'Unlimited'
+                    : formatTokenLimits(sub.tokenRateLimits ?? [])}
+                </Content>
+                <GroupChips
+                  groups={sub.groups ?? []}
+                  highlightedGroup={highlightedGroup}
+                  setHighlightedGroup={setHighlightedGroup}
+                  onGroupSelect={onGroupSelect}
+                />
+              </ExpandableItem>
+            </React.Fragment>
           );
         })
       )}
@@ -363,46 +377,49 @@ const PoliciesSection: React.FC<PoliciesSectionProps> = ({
         policies.map((policy, index) => {
           const isHighlighted = hasHighlightedGroup(policy.groups ?? [], highlightedGroup);
           return (
-            <ExpandableItem
-              key={policy.name}
-              ariaLabel={`Policy ${policy.displayName ?? policy.name}`}
-              name={policy.name}
-              displayName={policy.displayName}
-              linkTo={`${URL_PREFIX}/maas-governance/auth-policies/view/${policy.name}`}
-              onLinkClick={() =>
-                trackEvent(MaaSEvents.MAAS_RESOURCE_DETAILS_VIEWED, {
-                  resourceType: EventTrackingResourceType.AUTHPOLICY,
-                  source: EventTrackingSource.OVERVIEW_MODEL,
-                  resourceStatus: policy.phase ?? '',
-                } satisfies MaaSSettingsDetailsViewedProperties)
-              }
-              linkState={OVERVIEW_LINK_STATE}
-              phase={policy.phase}
-              resourceType={PhaseResourceType.AUTHPOLICY}
-              rowIndex={index}
-              resourceUrl={getAuthPolicyViewUrl(policy.name)}
-              returnTo={returnTo}
-              isExpanded={isEffectivelyExpanded(
-                policy.name,
-                policy.groups,
-                expandedPolicies,
-                highlightedGroup,
-              )}
-              isHighlighted={isHighlighted}
-              onToggle={() => onTogglePolicy(policy.name)}
-              statusMessage={policy.statusMessage}
-              reason={policy.reason}
-              status={policy.status}
-              conditionType={policy.conditionType}
-              lastTransitionTime={policy.lastTransitionTime}
-            >
-              <GroupChips
-                groups={policy.groups ?? []}
-                highlightedGroup={highlightedGroup}
-                setHighlightedGroup={setHighlightedGroup}
-                onGroupSelect={onGroupSelect}
-              />
-            </ExpandableItem>
+            <React.Fragment key={policy.name}>
+              {index > 0 && <Divider />}
+              <ExpandableItem
+                key={policy.name}
+                ariaLabel={`Policy ${policy.displayName ?? policy.name}`}
+                name={policy.name}
+                displayName={policy.displayName}
+                linkTo={`${URL_PREFIX}/maas-governance/auth-policies/view/${policy.name}`}
+                onLinkClick={() =>
+                  trackEvent(MaaSEvents.MAAS_RESOURCE_DETAILS_VIEWED, {
+                    resourceType: EventTrackingResourceType.AUTHPOLICY,
+                    source: EventTrackingSource.OVERVIEW_MODEL,
+                    resourceStatus: policy.phase ?? '',
+                  } satisfies MaaSSettingsDetailsViewedProperties)
+                }
+                linkState={OVERVIEW_LINK_STATE}
+                phase={policy.phase}
+                resourceType={PhaseResourceType.AUTHPOLICY}
+                rowIndex={index}
+                resourceUrl={getAuthPolicyViewUrl(policy.name)}
+                returnTo={returnTo}
+                isExpanded={isEffectivelyExpanded(
+                  policy.name,
+                  policy.groups,
+                  expandedPolicies,
+                  highlightedGroup,
+                )}
+                isHighlighted={isHighlighted}
+                onToggle={() => onTogglePolicy(policy.name)}
+                statusMessage={policy.statusMessage}
+                reason={policy.reason}
+                status={policy.status}
+                conditionType={policy.conditionType}
+                lastTransitionTime={policy.lastTransitionTime}
+              >
+                <GroupChips
+                  groups={policy.groups ?? []}
+                  highlightedGroup={highlightedGroup}
+                  setHighlightedGroup={setHighlightedGroup}
+                  onGroupSelect={onGroupSelect}
+                />
+              </ExpandableItem>
+            </React.Fragment>
           );
         })
       )}
@@ -480,38 +497,40 @@ const ExpandedModelContent: React.FC<ExpandedModelContentProps> = ({
   }, [policies, expandedPolicies, highlightedGroup]);
 
   return (
-    <Grid hasGutter>
-      <GridItem
-        span={6}
-        style={{
-          borderRight: '1px solid var(--pf-t--global--border--color--default)',
-          paddingRight: 'var(--pf-t--global--spacer--lg)',
-        }}
-      >
-        <SubscriptionsSection
-          subscriptions={subscriptions}
-          expandedSubs={expandedSubs}
-          onToggleSub={toggleSub}
-          onToggleAll={toggleAllSubs}
-          highlightedGroup={highlightedGroup}
-          setHighlightedGroup={setHighlightedGroup}
-          returnTo={returnTo}
-          onGroupSelect={onGroupSelect}
-        />
-      </GridItem>
-      <GridItem span={6}>
-        <PoliciesSection
-          policies={policies}
-          expandedPolicies={expandedPolicies}
-          onTogglePolicy={togglePolicy}
-          onToggleAll={toggleAllPolicies}
-          highlightedGroup={highlightedGroup}
-          setHighlightedGroup={setHighlightedGroup}
-          returnTo={returnTo}
-          onGroupSelect={onGroupSelect}
-        />
-      </GridItem>
-    </Grid>
+    <div className={styles['maas-expanded-content']}>
+      <Grid hasGutter>
+        <GridItem
+          span={6}
+          style={{
+            borderRight: '1px solid var(--pf-t--global--border--color--default)',
+            paddingRight: 'var(--pf-t--global--spacer--lg)',
+          }}
+        >
+          <SubscriptionsSection
+            subscriptions={subscriptions}
+            expandedSubs={expandedSubs}
+            onToggleSub={toggleSub}
+            onToggleAll={toggleAllSubs}
+            highlightedGroup={highlightedGroup}
+            setHighlightedGroup={setHighlightedGroup}
+            returnTo={returnTo}
+            onGroupSelect={onGroupSelect}
+          />
+        </GridItem>
+        <GridItem span={6}>
+          <PoliciesSection
+            policies={policies}
+            expandedPolicies={expandedPolicies}
+            onTogglePolicy={togglePolicy}
+            onToggleAll={toggleAllPolicies}
+            highlightedGroup={highlightedGroup}
+            setHighlightedGroup={setHighlightedGroup}
+            returnTo={returnTo}
+            onGroupSelect={onGroupSelect}
+          />
+        </GridItem>
+      </Grid>
+    </div>
   );
 };
 
