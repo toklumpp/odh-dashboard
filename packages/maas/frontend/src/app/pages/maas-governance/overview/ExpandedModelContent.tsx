@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {
   Button,
+  Card,
   Content,
   Divider,
   Flex,
@@ -115,7 +116,7 @@ const ExpandableItem: React.FC<ExpandableItemProps> = ({
   return (
     <div
       className={`${styles['maas-expandable-item']}${
-        isHighlighted ? ` ${styles['m-highlighted']}` : ''
+        isHighlighted ? ` ${styles['m-highlighted']} pf-v6-u-pl-sm` : ''
       }`}
     >
       <Table aria-label={ariaLabel} borders={false} variant="compact">
@@ -506,13 +507,13 @@ const ExpandedModelContent: React.FC<ExpandedModelContentProps> = ({
   }, [policies, expandedPolicies, highlightedGroup]);
 
   return (
-    <div className={styles['maas-expanded-content']}>
+    <Card className="pf-v6-u-p-md">
       <Grid hasGutter>
         <GridItem
           span={6}
+          className="pf-v6-u-pr-lg"
           style={{
             borderRight: '1px solid var(--pf-t--global--border--color--default)',
-            paddingRight: 'var(--pf-t--global--spacer--lg)',
           }}
         >
           <SubscriptionsSection
@@ -539,7 +540,7 @@ const ExpandedModelContent: React.FC<ExpandedModelContentProps> = ({
           />
         </GridItem>
       </Grid>
-    </div>
+    </Card>
   );
 };
 
